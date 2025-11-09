@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+
+<!-- Define a simple robot model named 'canyon' -->
+<robot name="canyon">
+
+  <!-- The only link in this model, serving as the base of the object -->
+  <link name="baseLink">
+
+    <!-- Physical properties used in simulation: mass and how it's distributed -->
+    <inertial>
+      <!-- The position and rotation of the center of mass (here at the origin) -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <!-- Total weight of the link -->
+      <mass value="1"/>
+      <!-- Inertia matrix values help simulate rotation and balance -->
+      <inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/>
+    </inertial>
+
+    <!-- Visual appearance of the object in the simulation -->
+    <visual>
+      <!-- Position and orientation of the visual mesh (centered here) -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <!-- 3D model used for display purposes -->
+        <mesh filename="canyon.obj" scale="1 1 1"/>
+      </geometry>
+      <!-- Basic color applied to the model -->
+      <material name="red_orange">
+        <color rgba="0.9 0.4 0.1 1.0"/> <!-- Slightly reddish-orange, fully opaque -->
+      </material>
+    </visual>
+
+    <!-- Collision model used by the physics engine -->
+    <collision>
+      <!-- Same alignment as the visual mesh -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <!-- Uses the same mesh for collision detection -->
+        <mesh filename="canyon.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+  </link>
+
+</robot>

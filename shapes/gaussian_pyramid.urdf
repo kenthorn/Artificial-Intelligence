@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+
+<!-- Defines a robot model named 'mountain' -->
+<robot name="mountain">
+
+  <!-- The base and only link in this model -->
+  <link name="baseLink">
+
+    <!-- Inertial properties used for physical simulation -->
+    <inertial>
+      <!-- Sets the center of mass and rotation to default (origin) -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <!-- The object's mass in kilograms -->
+      <mass value="1"/>
+      <!-- Inertia values define how the object reacts to rotation -->
+      <inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/>
+    </inertial>
+
+    <!-- Visual settings determine how it looks in the simulator -->
+    <visual>
+      <!-- No offset or rotation applied to the visual mesh -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <!-- References the 3D mesh file for visual display -->
+        <mesh filename="gaussian_pyramid.obj" scale="1 1 1"/>
+      </geometry>
+      <!-- Adds a purple-blue tint to the terrain for better visibility -->
+      <material name="blue_purple">
+        <color rgba="0.4 0.2 0.8 1.0"/>
+      </material>
+    </visual>
+
+    <!-- Defines the collision model for physics interactions -->
+    <collision>
+      <!-- Aligns the collision geometry with the visual model -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <!-- Uses the same mesh for collision detection -->
+        <mesh filename="gaussian_pyramid.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+  </link>
+
+</robot>

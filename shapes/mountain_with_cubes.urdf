@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+
+<!-- Start of the robot model, named 'mountain' -->
+<robot name="mountain">
+
+  <!-- Defines a single static link called 'baseLink' -->
+  <link name="baseLink">
+
+    <!-- Inertial properties that describe how the object behaves in physics simulation -->
+    <inertial>
+      <!-- Center of mass is placed at the origin with no rotation -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <!-- The total weight of the object -->
+      <mass value="1"/>
+      <!-- Inertia tensor values that affect rotational physics -->
+      <inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/>
+    </inertial>
+
+    <!-- Visual section: how the model appears in the simulation -->
+    <visual>
+      <!-- No offset or rotation applied to the visual mesh -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <!-- Loads the 3D model with embedded cube shapes -->
+        <mesh filename="mountain_with_cubes.obj" scale="1 1 1"/>
+      </geometry>
+      <!-- Gives the terrain a brown-orange color for more natural mountain visuals -->
+      <material name="brown_orange">
+        <color rgba="0.8 0.5 0.2 1.0"/>
+      </material>
+    </visual>
+
+    <!-- Collision settings: tells the physics engine how to detect contact -->
+    <collision>
+      <!-- Collision mesh is aligned with the visual mesh -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <!-- Uses the same .obj mesh to handle collisions -->
+        <mesh filename="mountain_with_cubes.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+  </link>
+
+</robot>

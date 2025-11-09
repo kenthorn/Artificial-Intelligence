@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+
+<!-- Define the robot model and give it a name -->
+<robot name="flat">
+
+  <!-- Single link in the model called 'baseLink' -->
+  <link name="baseLink">
+
+    <!-- Physical characteristics used by the physics engine -->
+    <inertial>
+      <!-- Sets the center of mass at the origin with no rotation -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <!-- Mass of the object in kilograms -->
+      <mass value="1"/>
+      <!-- Simplified inertia tensor (used to calculate resistance to rotation) -->
+      <inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/>
+    </inertial>
+
+    <!-- How the object will appear visually in the simulation -->
+    <visual>
+      <!-- Places the visual geometry at the origin -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <!-- References a 3D mesh file named 'flat.obj' with normal scale -->
+        <mesh filename="flat.obj" scale="1 1 1"/>
+      </geometry>
+      <!-- Gives the object a light blue color with full opacity -->
+      <material name="light_blue">
+        <color rgba="0.3 0.7 0.9 1.0"/>
+      </material>
+    </visual>
+
+    <!-- Collision shape for physics interactions -->
+    <collision>
+      <!-- Aligns the collision mesh with the visual mesh -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <!-- Uses the same mesh as visual for detecting collisions -->
+        <mesh filename="flat.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+  </link>
+
+</robot>

@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+
+<!-- Defines a robot model named 'mountain' -->
+<robot name="mountain">
+
+  <!-- Single link representing the mountain object -->
+  <link name="baseLink">
+
+    <!-- Inertial properties for physical behavior in simulation -->
+    <inertial>
+      <!-- The center of mass is placed at the origin with no rotation -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <!-- Sets the mass of the object -->
+      <mass value="1"/>
+      <!-- Inertia values used for simulating rotation and stability -->
+      <inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/>
+    </inertial>
+
+    <!-- Visual appearance settings for rendering in the simulator -->
+    <visual>
+      <!-- Keeps the mesh aligned with the object's origin -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <!-- Loads a 3D mesh file named 'mountain.obj' -->
+        <mesh filename="mountain.obj" scale="1 1 1"/>
+      </geometry>
+      <!-- Applies a green color to the mesh to mimic terrain -->
+      <material name="green">
+        <color rgba="0.2 0.8 0.2 1.0"/>
+      </material>
+    </visual>
+
+    <!-- Collision geometry for physical interactions like contact and movement -->
+    <collision>
+      <!-- Ensures the collision mesh is properly aligned -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <!-- Uses the same mesh file for collision detection -->
+        <mesh filename="mountain.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+  </link>
+
+</robot>

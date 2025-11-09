@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+
+<!-- Begin defining a robot model named 'ridged' -->
+<robot name="ridged">
+
+  <!-- This is the only link in the model, acting as the base -->
+  <link name="baseLink">
+
+    <!-- Physical properties used for simulation (like weight and inertia) -->
+    <inertial>
+      <!-- Position and orientation of the center of mass (set at the origin) -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <!-- Mass of the object in kilograms -->
+      <mass value="1"/>
+      <!-- Inertia tensor values to simulate rotational behavior -->
+      <inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/>
+    </inertial>
+
+    <!-- Visual section determines how the object looks in the simulator -->
+    <visual>
+      <!-- Aligns the visual mesh with the object's origin -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <!-- Mesh file used for rendering the ridged surface -->
+        <mesh filename="ridged.obj" scale="1 1 1"/>
+      </geometry>
+      <!-- Applies a grayish-purple color for visibility and style -->
+      <material name="gray_purple">
+        <color rgba="0.6 0.5 0.7 1.0"/>
+      </material>
+    </visual>
+
+    <!-- Collision setup for physical interaction detection -->
+    <collision>
+      <!-- Collision geometry shares the same position and orientation -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <!-- Uses the same mesh as the visual for accurate collision detection -->
+        <mesh filename="ridged.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+  </link>
+
+</robot>

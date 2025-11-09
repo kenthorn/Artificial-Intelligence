@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+
+<!-- Defines a robot model named 'rolling_hills' -->
+<robot name="rolling_hills">
+
+  <!-- Single base link that represents the terrain shape -->
+  <link name="baseLink">
+
+    <!-- Physical properties for simulating mass and rotational behavior -->
+    <inertial>
+      <!-- Center of mass positioned at the origin with no rotation -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <!-- Overall mass of the terrain object -->
+      <mass value="1"/>
+      <!-- Inertia matrix for physics calculations (simplified values) -->
+      <inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/>
+    </inertial>
+
+    <!-- Visual appearance configuration -->
+    <visual>
+      <!-- No offset or rotation applied to the visual mesh -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <!-- 3D model representing gently rolling terrain -->
+        <mesh filename="rolling_hills.obj" scale="1 1 1"/>
+      </geometry>
+      <!-- Adds a soft green color to visually represent grassy hills -->
+      <material name="light_green">
+        <color rgba="0.5 0.9 0.3 1.0"/>
+      </material>
+    </visual>
+
+    <!-- Collision properties so physics can detect contact with the terrain -->
+    <collision>
+      <!-- Keeps the collision geometry aligned with the visual mesh -->
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <!-- Uses the same mesh for collision detection -->
+        <mesh filename="rolling_hills.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+  </link>
+
+</robot>
